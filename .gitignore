@@ -1,0 +1,21 @@
+# Node modules
+backend/node_modules/
+frontend/node_modules/
+
+# Env secrets
+*.env
+
+# Uploads (do not commit PDFs)
+backend/src/uploads/
+backend/uploads/
+
+# Frontend build
+frontend/dist/
+frontend/build/
+
+# Logs
+*.log
+
+# System files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.5
+    command: ["meilisearch", "--master-key=supersecretmasterkey123"]
+    ports:
+      - "7700:7700"
+    volumes:
+      - meili_data:/data.ms
+
+  tika:
+    image: apache/tika:latest
+    ports:
+      - "9998:9998"
+
+volumes:
+  meili_data:
