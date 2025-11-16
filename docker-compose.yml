@@ -1,7 +1,37 @@
+version: "3.9"
+
 services:
+  frontend:
+    build: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    environment:
+      - REACT_APP_API_URL=http://backend:4000
+
+  backend:
+    build: ./backend
+    ports:
+      - "4000:4000"
+    environment:
+      - PORT=4000
+      - MEILI_HOST=http://meilisearch:7700
+      - MEILI_KEY=supersecretmasterkey123
+      - MEILI_INDEX=documents
+      - UPLOAD_DIR=/app/uploads
+      - TIKA_URL=http://tika:9998     # <-- FIX IS HERE
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      - meilisearch
+      - tika
+
   meilisearch:
     image: getmeili/meilisearch:v1.5
-    command: ["meilisearch", "--master-key=supersecretmasterkey123"]
+    command:
+      - meilisearch
+      - --master-key=supersecretmasterkey123
     ports:
       - "7700:7700"
     volumes:
@@ -13,4 +43,5 @@ services:
       - "9998:9998"
 
 volumes:
+  uploads:
   meili_data:

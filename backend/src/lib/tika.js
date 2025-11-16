@@ -1,21 +1,25 @@
-const fs = require('fs');
-const fetch = require('node-fetch');
+const fetch = require("node-fetch");
+const fs = require("fs");
 
-const tikaExtract = async (filePath) => {
-  const url = process.env.TIKA_URL || 'http://localhost:9998/tika';
-  const stats = fs.statSync(filePath);
-  const stream = fs.createReadStream(filePath);
-  const res = await fetch(url, {
-    method: 'PUT',
+async function tikaExtract(filePath) {
+  const TIKA_URL = process.env.TIKA_URL || "http://tika:9998";
+
+  const fileBuffer = fs.readFileSync(filePath);
+
+  const res = await fetch(`${TIKA_URL}/tika`, {
+    method: "PUT",
     headers: {
-      'Content-Type': 'application/octet-stream',
-      'Accept': 'text/plain'
+      "Accept": "text/plain"
     },
-    body: stream
+    body: fileBuffer
   });
-  if (!res.ok) throw new Error('Tika extraction failed: ' + res.statusText);
-  const text = await res.text();
-  return text;
-};
+
+  if (!res.ok) {
+    const msg = await res.text();
+    throw new Error(`Tika extraction failed: ${msg}`);
+  }
+
+  return await res.text();
+}
 
 module.exports = { tikaExtract };
